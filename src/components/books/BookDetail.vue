@@ -35,64 +35,64 @@ const addToCart = (book) => {
 
   <!-- Modal -->
   <div @click.self="$emit('close')"
-    class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4"
+    class="fixed inset-0 bg-black/50 flex items-end md:items-center justify-center z-50 md:px-4"
   >
 
-    <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden relative">
+    <div class="bg-white rounded-t-3xl md:rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative">
 
       <!-- Close Button -->
       <button
         @click="$emit('close')"
-        class="absolute top-4 right-4 text-gray-500 hover:text-red-600 text-3xl cursor-pointer"
+        class="absolute top-4 right-4 md:top-4 md:right-4 text-gray-500 hover:text-red-600 text-3xl cursor-pointer z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white/80 md:bg-transparent"
       >
         ×
       </button>
 
-      <div class="grid md:grid-cols-2 gap-8 p-8">
+      <div class="grid md:grid-cols-2 gap-6 md:gap-8 p-6 md:p-8 pt-8 md:pt-8">
 
         <!-- Image -->
         <div>
           <img
             :src="selectedBook.image"
             :alt="selectedBook.title"
-            class="w-full h-[450px] object-cover rounded-2xl"
+            class="w-full h-[300px] md:h-[450px] object-cover rounded-2xl"
           />
         </div>
 
         <!-- Detail -->
         <div>
 
-          <p class="text-sm uppercase tracking-widest text-[#D9A441] font-semibold">
+          <p class="text-xs md:text-sm uppercase tracking-widest text-[#D9A441] font-semibold">
             {{ selectedBook.category }}
           </p>
 
-          <h2 class="text-4xl font-bold text-[#6B4F3A] mt-2">
+          <h2 class="text-2xl md:text-4xl font-bold text-[#6B4F3A] mt-2">
             {{ selectedBook.title }}
           </h2>
 
-          <p class="text-gray-500 mt-2">
+          <p class="text-sm md:text-base text-gray-500 mt-2">
             by {{ selectedBook.author }}
           </p>
 
-          <div class="mt-5">
-            <span class="text-3xl font-bold text-[#6B4F3A]">
+          <div class="mt-4 md:mt-5">
+            <span class="text-2xl md:text-3xl font-bold text-[#6B4F3A]">
               ${{ selectedBook.price }}
             </span>
           </div>
 
           <!-- Info -->
-          <div class="grid grid-cols-2 gap-4 mt-6">
+          <div class="grid grid-cols-2 gap-3 md:gap-4 mt-5 md:mt-6">
 
-            <div class="bg-[#FAF7F2] rounded-2xl p-4">
-              <p class="text-sm text-gray-500">Language</p>
-              <p class="font-semibold mt-1">
+            <div class="bg-[#FAF7F2] rounded-xl md:rounded-2xl p-3 md:p-4">
+              <p class="text-xs md:text-sm text-gray-500">Language</p>
+              <p class="text-sm md:text-base font-semibold mt-1">
                 {{ selectedBook.language }}
               </p>
             </div>
 
-            <div class="bg-[#FAF7F2] rounded-2xl p-4">
-              <p class="text-sm text-gray-500">Pages</p>
-              <p class="font-semibold mt-1">
+            <div class="bg-[#FAF7F2] rounded-xl md:rounded-2xl p-3 md:p-4">
+              <p class="text-xs md:text-sm text-gray-500">Pages</p>
+              <p class="text-sm md:text-base font-semibold mt-1">
                 {{ selectedBook.pages }}
               </p>
             </div>
@@ -100,28 +100,28 @@ const addToCart = (book) => {
           </div>
 
           <!-- Description -->
-          <div class="mt-8">
-            <h3 class="text-xl font-bold text-[#6B4F3A] mb-3">
+          <div class="mt-6 md:mt-8">
+            <h3 class="text-lg md:text-xl font-bold text-[#6B4F3A] mb-2 md:mb-3">
               Description
             </h3>
 
-            <p class="text-gray-600 leading-7">
+            <p class="text-sm md:text-base text-gray-600 leading-6 md:leading-7">
               {{ selectedBook.description }}
             </p>
           </div>
 
           <!-- Buttons -->
-          <div class="mt-8 flex gap-4">
+          <div class="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 md:gap-4">
 
             <button
               @click.stop="addToCart(book)"
-              class="px-6 py-3 rounded-xl bg-[#6B4F3A] text-white font-semibold hover:opacity-90"
+              class="w-full sm:flex-1 px-6 py-3 md:py-3 rounded-xl bg-[#6B4F3A] text-white font-semibold hover:opacity-90 flex justify-center items-center"
             >
               Add to Cart
             </button>
 
             <button
-              class="px-6 py-3 rounded-xl border border-[#6B4F3A] text-[#6B4F3A] font-semibold hover:bg-[#6B4F3A] hover:text-white"
+              class="w-full sm:flex-1 px-6 py-3 md:py-3 rounded-xl border border-[#6B4F3A] text-[#6B4F3A] font-semibold hover:bg-[#6B4F3A] hover:text-white flex justify-center items-center"
             >
               Buy Now
             </button>
